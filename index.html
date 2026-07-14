@@ -1,0 +1,844 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>禾家宠物生活店 - 低压力洗护 · 专业美容</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+  tailwind.config = {
+    theme: {
+      extend: {
+        colors: {
+          cream: 'hsl(36 60% 96%)',
+          warm: 'hsl(32 100% 92%)',
+          orange: 'hsl(28 95% 55%)',
+          'orange-light': 'hsl(32 100% 85%)',
+          brown: 'hsl(24 35% 25%)',
+          'brown-light': 'hsl(24 20% 45%)',
+          'brown-muted': 'hsl(24 15% 55%)',
+          card: 'hsl(0 0% 100%)',
+          border: 'hsl(32 40% 88%)',
+        },
+        fontFamily: {
+          sans: ['"PingFang SC"', '"Microsoft YaHei"', '-apple-system', 'BlinkMacSystemFont', '"Segoe UI"', 'sans-serif'],
+        },
+      }
+    }
+  };
+</script>
+<style>
+  *, *::before, *::after { box-sizing: border-box; }
+  img, video { max-width: 100%; height: auto; display: block; }
+  body { overflow-wrap: break-word; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background:
+      radial-gradient(circle at 10% 0%, hsl(32 100% 92% / 0.6) 0%, transparent 50%),
+      radial-gradient(circle at 90% 20%, hsl(28 95% 85% / 0.4) 0%, transparent 50%),
+      hsl(36 60% 96%);
+    min-height: 100vh;
+  }
+
+  .paw-pattern {
+    background-image:
+      radial-gradient(circle at 20px 20px, hsl(28 95% 55% / 0.06) 8px, transparent 9px),
+      radial-gradient(circle at 60px 50px, hsl(28 95% 55% / 0.04) 6px, transparent 7px);
+    background-size: 80px 80px;
+  }
+
+  .price-card {
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+  .price-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 20px 40px -12px hsl(28 95% 45% / 0.15);
+  }
+
+  .tab-btn {
+    transition: all 0.25s ease;
+  }
+  .tab-btn.active {
+    background: hsl(28 95% 55%);
+    color: white;
+    box-shadow: 0 4px 14px hsl(28 95% 55% / 0.35);
+  }
+
+  .tab-content {
+    display: none;
+    animation: fadeIn 0.4s ease;
+  }
+  .tab-content.active {
+    display: block;
+  }
+
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(8px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  @keyframes float {
+    0%, 100% { transform: translateY(0px); }
+    50% { transform: translateY(-8px); }
+  }
+  .float-anim {
+    animation: float 3s ease-in-out infinite;
+  }
+
+  table {
+    border-collapse: separate;
+    border-spacing: 0;
+  }
+
+  .service-table th {
+    position: sticky;
+    top: 0;
+    z-index: 1;
+  }
+
+  .gradient-text {
+    background: linear-gradient(135deg, hsl(28 95% 50%), hsl(18 95% 55%));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .hero-blob {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(60px);
+    opacity: 0.5;
+    pointer-events: none;
+  }
+
+  .scroll-reveal {
+    opacity: 0;
+    transform: translateY(20px);
+    transition: all 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+  .scroll-reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+</style>
+</head>
+<body class="font-sans text-brown">
+
+<!-- ===== NAV ===== -->
+<nav class="sticky top-0 z-50 backdrop-blur-md bg-cream/80 border-b border-border">
+  <div class="max-w-6xl mx-auto px-4 sm:px-6 py-3 flex items-center justify-between">
+    <div class="flex items-center gap-2">
+      <div class="w-9 h-9 rounded-full bg-orange flex items-center justify-center">
+        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 5c.67 0 1.35.09 2 .26 1.78-2 5.03-2.84 6.42-2.26 1.4.58-.42 7-.42 7 .57 1.07 1 2.24 1 3.44C21 17.9 16.97 21 12 21s-9-3.1-9-7.56c0-1.25.5-2.4 1-3.44 0 0-1.89-6.42-.5-7 1.39-.58 4.72.23 6.5 2.23A9.04 9.04 0 0 1 12 5Z"/>
+        </svg>
+      </div>
+      <span class="font-bold text-lg text-brown">禾家宠物</span>
+    </div>
+    <div class="hidden md:flex items-center gap-6 text-sm text-brown-light">
+      <a href="#about" class="hover:text-orange transition-colors">门店介绍</a>
+      <a href="#wash" class="hover:text-orange transition-colors">洗护服务</a>
+      <a href="#grooming" class="hover:text-orange transition-colors">美容造型</a>
+      <a href="#items" class="hover:text-orange transition-colors">单项服务</a>
+      <a href="#contact" class="hover:text-orange transition-colors">联系我们</a>
+    </div>
+    <a href="#contact" class="text-sm bg-orange text-white px-4 py-2 rounded-full font-medium hover:bg-orange/90 transition-colors shadow-lg shadow-orange/25">
+      立即预约
+    </a>
+  </div>
+</nav>
+
+<!-- ===== HERO ===== -->
+<header class="relative overflow-hidden paw-pattern">
+  <div class="hero-blob w-72 h-72 bg-orange-light -top-20 -left-20"></div>
+  <div class="hero-blob w-96 h-96 bg-warm -bottom-32 -right-20"></div>
+
+  <div class="relative max-w-6xl mx-auto px-4 sm:px-6 py-16 md:py-24">
+    <div class="grid md:grid-cols-2 gap-10 items-center">
+      <div class="scroll-reveal">
+        <div class="inline-flex items-center gap-2 bg-white/70 backdrop-blur px-4 py-1.5 rounded-full text-sm text-orange font-medium mb-5 border border-orange-light">
+          <span class="w-2 h-2 rounded-full bg-orange animate-pulse"></span>
+          新店开业 · 限时福利
+        </div>
+        <h1 class="text-4xl md:text-5xl font-bold leading-tight mb-4">
+          用心呵护<br>
+          每一位<span class="gradient-text">毛孩子</span>
+        </h1>
+        <p class="text-brown-light text-lg mb-8 leading-relaxed">
+          低压力洗护 · 专业美容<br>
+          一对一贴心服务，定制专属护理方案<br>
+          让爱宠享受安心舒适的护理体验
+        </p>
+        <div class="flex flex-wrap gap-4">
+          <a href="#wash" class="bg-orange text-white px-7 py-3 rounded-full font-medium shadow-lg shadow-orange/30 hover:shadow-xl hover:shadow-orange/40 hover:-translate-y-0.5 transition-all">
+            查看服务价目
+          </a>
+          <a href="#contact" class="bg-white text-brown px-7 py-3 rounded-full font-medium border border-border hover:border-orange/40 hover:text-orange transition-all">
+            联系店长
+          </a>
+        </div>
+      </div>
+
+      <div class="relative flex justify-center scroll-reveal">
+        <div class="relative w-72 h-72 md:w-80 md:h-80 float-anim">
+          <!-- 装饰圆环 -->
+          <div class="absolute inset-0 rounded-full bg-gradient-to-br from-warm to-orange-light opacity-60"></div>
+          <div class="absolute inset-4 rounded-full bg-white/80 backdrop-blur-sm flex items-center justify-center">
+            <div class="text-center">
+              <div class="text-7xl mb-2">🐾</div>
+              <div class="text-2xl font-bold text-brown">禾家宠物</div>
+              <div class="text-sm text-brown-muted mt-1">低压力洗护专家</div>
+            </div>
+          </div>
+          <!-- 漂浮小装饰 -->
+          <div class="absolute -top-2 -right-4 w-12 h-12 bg-white rounded-2xl shadow-lg flex items-center justify-center text-2xl rotate-12">
+            🐶
+          </div>
+          <div class="absolute -bottom-2 -left-4 w-12 h-12 bg-white rounded-2xl shadow-lg flex items-center justify-center text-2xl -rotate-12">
+            🐱
+          </div>
+          <div class="absolute top-1/2 -right-6 w-10 h-10 bg-orange-light rounded-full shadow flex items-center justify-center text-lg">
+            ✂️
+          </div>
+          <div class="absolute top-1/3 -left-5 w-10 h-10 bg-warm rounded-full shadow flex items-center justify-center text-lg">
+            🫧
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<!-- ===== 核心卖点 ===== -->
+<section id="about" class="py-16 md:py-20">
+  <div class="max-w-6xl mx-auto px-4 sm:px-6">
+    <div class="text-center mb-12 scroll-reveal">
+      <h2 class="text-3xl font-bold mb-3">为什么选择禾家</h2>
+      <p class="text-brown-light">我们用专业与爱心，守护每一只毛孩子的健康与美丽</p>
+    </div>
+
+    <div class="grid sm:grid-cols-3 gap-6">
+      <div class="price-card bg-white rounded-3xl p-7 border border-border scroll-reveal">
+        <div class="w-14 h-14 rounded-2xl bg-orange-light/60 flex items-center justify-center text-2xl mb-5">
+          🫧
+        </div>
+        <h3 class="text-xl font-bold mb-2">低压力洗护</h3>
+        <p class="text-brown-light text-sm leading-relaxed">
+          采用温和低压力操作流程，减少宠物应激反应，让洗护过程变成舒适享受。
+        </p>
+      </div>
+
+      <div class="price-card bg-white rounded-3xl p-7 border border-border scroll-reveal" style="transition-delay: 0.1s">
+        <div class="w-14 h-14 rounded-2xl bg-warm flex items-center justify-center text-2xl mb-5">
+          ✂️
+        </div>
+        <h3 class="text-xl font-bold mb-2">专业美容造型</h3>
+        <p class="text-brown-light text-sm leading-relaxed">
+          资深美容师一对一服务，从基础修剪到定制造型，打造毛孩子专属时尚造型。
+        </p>
+      </div>
+
+      <div class="price-card bg-white rounded-3xl p-7 border border-border scroll-reveal" style="transition-delay: 0.2s">
+        <div class="w-14 h-14 rounded-2xl bg-orange/15 flex items-center justify-center text-2xl mb-5">
+          💝
+        </div>
+        <h3 class="text-xl font-bold mb-2">定制护理方案</h3>
+        <p class="text-brown-light text-sm leading-relaxed">
+          根据宠物体质、毛质、皮肤状况量身定制护理方案，真正做到科学养护。
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 洗护服务 ===== -->
+<section id="wash" class="py-16 md:py-20 bg-white/50">
+  <div class="max-w-6xl mx-auto px-4 sm:px-6">
+    <div class="text-center mb-10 scroll-reveal">
+      <h2 class="text-3xl font-bold mb-3">低压力洗护服务</h2>
+      <p class="text-brown-light">三种浴液套餐，满足不同需求</p>
+    </div>
+
+    <!-- Tab 切换 -->
+    <div class="flex justify-center mb-8 scroll-reveal">
+      <div class="inline-flex bg-white rounded-full p-1.5 shadow-sm border border-border">
+        <button class="tab-btn active px-6 py-2.5 rounded-full text-sm font-medium" data-tab="dog">
+          🐶 狗狗洗护
+        </button>
+        <button class="tab-btn px-6 py-2.5 rounded-full text-sm font-medium text-brown-light" data-tab="cat">
+          🐱 猫咪洗护
+        </button>
+      </div>
+    </div>
+
+    <!-- 狗狗洗护 -->
+    <div class="tab-content active" id="tab-dog">
+      <!-- 套餐说明卡片 -->
+      <div class="grid md:grid-cols-3 gap-4 mb-8 scroll-reveal">
+        <div class="bg-white rounded-2xl p-5 border border-border">
+          <div class="text-sm text-brown-muted mb-1">套餐一</div>
+          <div class="font-bold text-lg mb-2">日常洗护</div>
+          <div class="text-xs text-brown-light">木森堂浴液 · 冲洗式</div>
+        </div>
+        <div class="bg-white rounded-2xl p-5 border-2 border-orange/30 relative">
+          <div class="absolute -top-2.5 left-1/2 -translate-x-1/2 bg-orange text-white text-xs px-3 py-0.5 rounded-full">
+            推荐
+          </div>
+          <div class="text-sm text-brown-muted mb-1">套餐二</div>
+          <div class="font-bold text-lg mb-2">高端养护</div>
+          <div class="text-xs text-brown-light">伊珊娜浴液 · 泡洗式</div>
+        </div>
+        <div class="bg-white rounded-2xl p-5 border border-border">
+          <div class="text-sm text-brown-muted mb-1">套餐三</div>
+          <div class="font-bold text-lg mb-2">健康养护</div>
+          <div class="text-xs text-brown-light">凡希·雅浴液 · 泡洗式</div>
+        </div>
+      </div>
+
+      <!-- 价目表 -->
+      <div class="bg-white rounded-3xl border border-border overflow-hidden shadow-sm scroll-reveal">
+        <div class="overflow-x-auto">
+          <table class="service-table w-full text-sm">
+            <thead>
+              <tr class="bg-warm/50">
+                <th class="px-4 py-3.5 text-left font-semibold text-brown whitespace-nowrap">体重区间</th>
+                <th class="px-4 py-3.5 text-center font-semibold text-brown whitespace-nowrap">日常洗护<br><span class="text-xs font-normal text-brown-muted">短毛 / 长毛</span></th>
+                <th class="px-4 py-3.5 text-center font-semibold text-brown whitespace-nowrap">高端养护<br><span class="text-xs font-normal text-brown-muted">短毛 / 长毛</span></th>
+                <th class="px-4 py-3.5 text-center font-semibold text-brown whitespace-nowrap">健康养护<br><span class="text-xs font-normal text-brown-muted">短毛 / 长毛</span></th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-border">
+              <tr class="hover:bg-cream/40 transition-colors">
+                <td class="px-4 py-3 font-medium">0 - 2kg</td>
+                <td class="px-4 py-3 text-center text-brown-light">¥48 / ¥68</td>
+                <td class="px-4 py-3 text-center text-brown-light">¥78 / ¥98</td>
+                <td class="px-4 py-3 text-center text-brown-light">¥108 / ¥128</td>
+              </tr>
+              <tr class="hover:bg-cream/40 transition-colors">
+                <td class="px-4 py-3 font-medium">2 - 4kg</td>
+                <td class="px-4 py-3 text-center text-brown-light">¥58 / ¥78</td>
+                <td class="px-4 py-3 text-center text-brown-light">¥88 / ¥108</td>
+                <td class="px-4 py-3 text-center text-brown-light">¥138 / ¥168</td>
+              </tr>
+              <tr class="hover:bg-cream/40 transition-colors">
+                <td class="px-4 py-3 font-medium">4 - 6kg</td>
+                <td class="px-4 py-3 text-center text-brown-light">¥68 / ¥88</td>
+                <td class="px-4 py-3 text-center text-brown-light">¥98 / ¥118</td>
+                <td class="px-4 py-3 text-center text-brown-light">¥168 / ¥208</td>
+              </tr>
+              <tr class="hover:bg-cream/40 transition-colors">
+                <td class="px-4 py-3 font-medium">6 - 8kg</td>
+                <td class="px-4 py-3 text-center text-brown-light">¥78 / ¥98</td>
+                <td class="px-4 py-3 text-center text-brown-light">¥108 / ¥128</td>
+                <td class="px-4 py-3 text-center text-brown-light">¥198 / ¥258</td>
+              </tr>
+              <tr class="hover:bg-cream/40 transition-colors">
+                <td class="px-4 py-3 font-medium">8 - 10kg</td>
+                <td class="px-4 py-3 text-center text-brown-light">¥88 / ¥108</td>
+                <td class="px-4 py-3 text-center text-brown-light">¥118 / ¥148</td>
+                <td class="px-4 py-3 text-center text-brown-light">¥228 / ¥278</td>
+              </tr>
+              <tr class="hover:bg-cream/40 transition-colors">
+                <td class="px-4 py-3 font-medium">10 - 15kg</td>
+                <td class="px-4 py-3 text-center text-brown-light">¥128 / ¥158</td>
+                <td class="px-4 py-3 text-center text-brown-light">¥148 / ¥178</td>
+                <td class="px-4 py-3 text-center text-brown-light">¥268 / ¥308</td>
+              </tr>
+              <tr class="hover:bg-cream/40 transition-colors">
+                <td class="px-4 py-3 font-medium">15 - 20kg</td>
+                <td class="px-4 py-3 text-center text-brown-light">¥158 / ¥198</td>
+                <td class="px-4 py-3 text-center text-brown-light">¥178 / ¥228</td>
+                <td class="px-4 py-3 text-center text-brown-light">¥288 / ¥358</td>
+              </tr>
+              <tr class="hover:bg-cream/40 transition-colors">
+                <td class="px-4 py-3 font-medium">20 - 25kg</td>
+                <td class="px-4 py-3 text-center text-brown-light">¥188 / ¥238</td>
+                <td class="px-4 py-3 text-center text-brown-light">¥208 / ¥268</td>
+                <td class="px-4 py-3 text-center text-brown-light">¥318 / ¥398</td>
+              </tr>
+              <tr class="hover:bg-cream/40 transition-colors">
+                <td class="px-4 py-3 font-medium">25 - 30kg</td>
+                <td class="px-4 py-3 text-center text-brown-light">¥218 / ¥278</td>
+                <td class="px-4 py-3 text-center text-brown-light">¥238 / ¥308</td>
+                <td class="px-4 py-3 text-center text-brown-light">¥348 / ¥468</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="px-5 py-4 bg-orange-light/20 border-t border-border text-xs text-brown-light">
+          <span class="font-semibold text-orange">特殊加价：</span>
+          金毛（50-70斤）+310元；阿拉斯加 / 萨摩耶 / 巨贵（40斤以上）+380元
+        </div>
+      </div>
+    </div>
+
+    <!-- 猫咪洗护 -->
+    <div class="tab-content" id="tab-cat">
+      <div class="grid md:grid-cols-3 gap-4 mb-8">
+        <div class="bg-white rounded-2xl p-5 border border-border">
+          <div class="text-sm text-brown-muted mb-1">套餐一</div>
+          <div class="font-bold text-lg mb-2">日常洗护</div>
+          <div class="text-xs text-brown-light">木森堂浴液 · 冲洗式</div>
+        </div>
+        <div class="bg-white rounded-2xl p-5 border-2 border-orange/30 relative">
+          <div class="absolute -top-2.5 left-1/2 -translate-x-1/2 bg-orange text-white text-xs px-3 py-0.5 rounded-full">
+            推荐
+          </div>
+          <div class="text-sm text-brown-muted mb-1">套餐二</div>
+          <div class="font-bold text-lg mb-2">高端洗护</div>
+          <div class="text-xs text-brown-light">伊珊娜浴液 · 泡洗式</div>
+        </div>
+        <div class="bg-white rounded-2xl p-5 border border-border">
+          <div class="text-sm text-brown-muted mb-1">套餐三</div>
+          <div class="font-bold text-lg mb-2">健康洗护</div>
+          <div class="text-xs text-brown-light">凡希·雅浴液 · 泡洗式</div>
+        </div>
+      </div>
+
+      <div class="bg-white rounded-3xl border border-border overflow-hidden shadow-sm">
+        <div class="overflow-x-auto">
+          <table class="service-table w-full text-sm">
+            <thead>
+              <tr class="bg-warm/50">
+                <th class="px-4 py-3.5 text-left font-semibold text-brown whitespace-nowrap">体重区间</th>
+                <th class="px-4 py-3.5 text-center font-semibold text-brown whitespace-nowrap">日常洗护<br><span class="text-xs font-normal text-brown-muted">短毛 / 长毛</span></th>
+                <th class="px-4 py-3.5 text-center font-semibold text-brown whitespace-nowrap">高端洗护<br><span class="text-xs font-normal text-brown-muted">短毛 / 长毛</span></th>
+                <th class="px-4 py-3.5 text-center font-semibold text-brown whitespace-nowrap">健康洗护<br><span class="text-xs font-normal text-brown-muted">短毛 / 长毛</span></th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-border">
+              <tr class="hover:bg-cream/40 transition-colors">
+                <td class="px-4 py-3 font-medium">1.5kg 以下</td>
+                <td class="px-4 py-3 text-center text-brown-light">¥88 / ¥98</td>
+                <td class="px-4 py-3 text-center text-brown-light">¥108 / ¥128</td>
+                <td class="px-4 py-3 text-center text-brown-light">¥148 / ¥188</td>
+              </tr>
+              <tr class="hover:bg-cream/40 transition-colors">
+                <td class="px-4 py-3 font-medium">1.5 - 3kg</td>
+                <td class="px-4 py-3 text-center text-brown-light">¥138 / ¥168</td>
+                <td class="px-4 py-3 text-center text-brown-light">¥158 / ¥188</td>
+                <td class="px-4 py-3 text-center text-brown-light">¥178 / ¥208</td>
+              </tr>
+              <tr class="hover:bg-cream/40 transition-colors">
+                <td class="px-4 py-3 font-medium">3 - 5kg</td>
+                <td class="px-4 py-3 text-center text-brown-light">¥158 / ¥188</td>
+                <td class="px-4 py-3 text-center text-brown-light">¥178 / ¥208</td>
+                <td class="px-4 py-3 text-center text-brown-light">¥218 / ¥258</td>
+              </tr>
+              <tr class="hover:bg-cream/40 transition-colors">
+                <td class="px-4 py-3 font-medium">5 - 7.5kg</td>
+                <td class="px-4 py-3 text-center text-brown-light">¥188 / ¥228</td>
+                <td class="px-4 py-3 text-center text-brown-light">¥208 / ¥258</td>
+                <td class="px-4 py-3 text-center text-brown-light">¥258 / ¥298</td>
+              </tr>
+              <tr class="hover:bg-cream/40 transition-colors">
+                <td class="px-4 py-3 font-medium">7.5kg 以上</td>
+                <td class="px-4 py-3 text-center text-brown-light">¥218 / ¥258</td>
+                <td class="px-4 py-3 text-center text-brown-light">¥288 / ¥318</td>
+                <td class="px-4 py-3 text-center text-brown-light">¥338 / ¥378</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 美容造型 ===== -->
+<section id="grooming" class="py-16 md:py-20">
+  <div class="max-w-6xl mx-auto px-4 sm:px-6">
+    <div class="text-center mb-10 scroll-reveal">
+      <h2 class="text-3xl font-bold mb-3">美容造型服务</h2>
+      <p class="text-brown-light">专业手剪，打造毛孩子专属造型</p>
+    </div>
+
+    <div class="grid md:grid-cols-3 gap-6 mb-10">
+      <div class="price-card bg-white rounded-3xl p-6 border border-border scroll-reveal">
+        <div class="text-orange text-sm font-medium mb-2">基础款</div>
+        <h3 class="text-xl font-bold mb-1">基础美容剃剪</h3>
+        <p class="text-xs text-brown-muted mb-4">纯手剪</p>
+        <div class="text-3xl font-bold text-brown mb-4">
+          ¥138<span class="text-base font-normal text-brown-muted">起</span>
+        </div>
+        <ul class="text-sm text-brown-light space-y-2">
+          <li class="flex items-start gap-2">
+            <span class="text-orange mt-0.5">✓</span>
+            <span>基础清洁 + 修剪</span>
+          </li>
+          <li class="flex items-start gap-2">
+            <span class="text-orange mt-0.5">✓</span>
+            <span>适合日常打理</span>
+          </li>
+        </ul>
+      </div>
+
+      <div class="price-card bg-white rounded-3xl p-6 border-2 border-orange/40 relative scroll-reveal" style="transition-delay: 0.1s">
+        <div class="absolute -top-3 left-1/2 -translate-x-1/2 bg-gradient-to-r from-orange to-orange/80 text-white text-xs px-4 py-1 rounded-full font-medium shadow-lg shadow-orange/30">
+          最受欢迎
+        </div>
+        <div class="text-orange text-sm font-medium mb-2">进阶款</div>
+        <h3 class="text-xl font-bold mb-1">精致美容剃剪</h3>
+        <p class="text-xs text-brown-muted mb-4">纯手剪</p>
+        <div class="text-3xl font-bold text-brown mb-4">
+          ¥188<span class="text-base font-normal text-brown-muted">起</span>
+        </div>
+        <ul class="text-sm text-brown-light space-y-2">
+          <li class="flex items-start gap-2">
+            <span class="text-orange mt-0.5">✓</span>
+            <span>精修细剪，造型更精致</span>
+          </li>
+          <li class="flex items-start gap-2">
+            <span class="text-orange mt-0.5">✓</span>
+            <span>适合追求品质的毛孩子</span>
+          </li>
+        </ul>
+      </div>
+
+      <div class="price-card bg-white rounded-3xl p-6 border border-border scroll-reveal" style="transition-delay: 0.2s">
+        <div class="text-orange text-sm font-medium mb-2">高端款</div>
+        <h3 class="text-xl font-bold mb-1">定制造型全身手剪</h3>
+        <p class="text-xs text-brown-muted mb-4">全身手剪</p>
+        <div class="text-3xl font-bold text-brown mb-4">
+          ¥248<span class="text-base font-normal text-brown-muted">起</span>
+        </div>
+        <ul class="text-sm text-brown-light space-y-2">
+          <li class="flex items-start gap-2">
+            <span class="text-orange mt-0.5">✓</span>
+            <span>专属造型设计</span>
+          </li>
+          <li class="flex items-start gap-2">
+            <span class="text-orange mt-0.5">✓</span>
+            <span>全手剪精雕细琢</span>
+          </li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- 美容价目表 -->
+    <div class="bg-white rounded-3xl border border-border overflow-hidden shadow-sm scroll-reveal">
+      <div class="px-6 py-4 bg-warm/30 border-b border-border">
+        <h4 class="font-semibold">美容造型价目明细</h4>
+      </div>
+      <div class="overflow-x-auto">
+        <table class="service-table w-full text-sm">
+          <thead>
+            <tr class="bg-cream/50">
+              <th class="px-4 py-3 text-left font-semibold text-brown whitespace-nowrap">体重区间</th>
+              <th class="px-4 py-3 text-center font-semibold text-brown whitespace-nowrap">基础美容剃剪<br><span class="text-xs font-normal text-brown-muted">纯手剪</span></th>
+              <th class="px-4 py-3 text-center font-semibold text-brown whitespace-nowrap">精致美容剃剪<br><span class="text-xs font-normal text-brown-muted">纯手剪</span></th>
+              <th class="px-4 py-3 text-center font-semibold text-brown whitespace-nowrap">定制造型全身手剪</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-border">
+            <tr class="hover:bg-cream/40 transition-colors">
+              <td class="px-4 py-3 font-medium">0 - 6kg</td>
+              <td class="px-4 py-3 text-center text-brown-light">¥138 / ¥188</td>
+              <td class="px-4 py-3 text-center text-brown-light">¥188 / ¥238</td>
+              <td class="px-4 py-3 text-center text-orange font-semibold">¥248</td>
+            </tr>
+            <tr class="hover:bg-cream/40 transition-colors">
+              <td class="px-4 py-3 font-medium">6 - 10kg</td>
+              <td class="px-4 py-3 text-center text-brown-light">¥158 / ¥238</td>
+              <td class="px-4 py-3 text-center text-brown-light">¥218 / ¥268</td>
+              <td class="px-4 py-3 text-center text-orange font-semibold">¥368</td>
+            </tr>
+            <tr class="hover:bg-cream/40 transition-colors">
+              <td class="px-4 py-3 font-medium">10 - 20kg</td>
+              <td class="px-4 py-3 text-center text-brown-light">¥188 / ¥298</td>
+              <td class="px-4 py-3 text-center text-brown-light">¥268 / ¥388</td>
+              <td class="px-4 py-3 text-center text-orange font-semibold">¥488</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 单项服务 ===== -->
+<section id="items" class="py-16 md:py-20 bg-white/50">
+  <div class="max-w-6xl mx-auto px-4 sm:px-6">
+    <div class="text-center mb-10 scroll-reveal">
+      <h2 class="text-3xl font-bold mb-3">精选单项服务</h2>
+      <p class="text-brown-light">按需选择，灵活搭配</p>
+    </div>
+
+    <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
+      <div class="price-card bg-white rounded-2xl p-5 border border-border flex items-center gap-4 scroll-reveal">
+        <div class="w-12 h-12 rounded-xl bg-orange-light/50 flex items-center justify-center text-xl flex-shrink-0">
+          💅
+        </div>
+        <div class="min-w-0 flex-1">
+          <div class="font-semibold mb-0.5">剪指甲</div>
+          <div class="text-xs text-brown-muted">日常护理</div>
+        </div>
+        <div class="text-orange font-bold">¥10</div>
+      </div>
+
+      <div class="price-card bg-white rounded-2xl p-5 border border-border flex items-center gap-4 scroll-reveal">
+        <div class="w-12 h-12 rounded-xl bg-warm flex items-center justify-center text-xl flex-shrink-0">
+          🦷
+        </div>
+        <div class="min-w-0 flex-1">
+          <div class="font-semibold mb-0.5">刷牙</div>
+          <div class="text-xs text-brown-muted">预防牙结石、清新口气</div>
+        </div>
+        <div class="text-orange font-bold">¥20</div>
+      </div>
+
+      <div class="price-card bg-white rounded-2xl p-5 border border-border flex items-center gap-4 scroll-reveal">
+        <div class="w-12 h-12 rounded-xl bg-cream flex items-center justify-center text-xl flex-shrink-0">
+          👂
+        </div>
+        <div class="min-w-0 flex-1">
+          <div class="font-semibold mb-0.5">清理耳朵</div>
+          <div class="text-xs text-brown-muted">预防耳螨耳炎</div>
+        </div>
+        <div class="text-orange font-bold">¥20</div>
+      </div>
+
+      <div class="price-card bg-white rounded-2xl p-5 border border-border flex items-center gap-4 scroll-reveal">
+        <div class="w-12 h-12 rounded-xl bg-orange/10 flex items-center justify-center text-xl flex-shrink-0">
+          🧴
+        </div>
+        <div class="min-w-0 flex-1">
+          <div class="font-semibold mb-0.5">药浴</div>
+          <div class="text-xs text-brown-muted">舒缓皮肤炎症、改善真菌</div>
+        </div>
+        <div class="text-orange font-bold">¥50</div>
+      </div>
+
+      <div class="price-card bg-white rounded-2xl p-5 border border-border flex items-center gap-4 scroll-reveal">
+        <div class="w-12 h-12 rounded-xl bg-orange-light/40 flex items-center justify-center text-xl flex-shrink-0">
+          💆
+        </div>
+        <div class="min-w-0 flex-1">
+          <div class="font-semibold mb-0.5">死海泥SPA</div>
+          <div class="text-xs text-brown-muted">深层滋养、留香持久</div>
+        </div>
+        <div class="text-orange font-bold">¥108</div>
+      </div>
+
+      <div class="price-card bg-white rounded-2xl p-5 border border-border flex items-center gap-4 scroll-reveal">
+        <div class="w-12 h-12 rounded-xl bg-warm flex items-center justify-center text-xl flex-shrink-0">
+          😁
+        </div>
+        <div class="min-w-0 flex-1">
+          <div class="font-semibold mb-0.5">洁牙（轻度）</div>
+          <div class="text-xs text-brown-muted">去牙结石、改善口臭</div>
+        </div>
+        <div class="text-orange font-bold">¥238</div>
+      </div>
+
+      <div class="price-card bg-white rounded-2xl p-5 border border-border flex items-center gap-4 scroll-reveal">
+        <div class="w-12 h-12 rounded-xl bg-cream flex items-center justify-center text-xl flex-shrink-0">
+          ✂️
+        </div>
+        <div class="min-w-0 flex-1">
+          <div class="font-semibold mb-0.5">剃毛（猫）</div>
+          <div class="text-xs text-brown-muted">猫咪专用</div>
+        </div>
+        <div class="text-orange font-bold">¥180</div>
+      </div>
+
+      <div class="price-card bg-white rounded-2xl p-5 border border-border flex items-center gap-4 scroll-reveal">
+        <div class="w-12 h-12 rounded-xl bg-orange/10 flex items-center justify-center text-xl flex-shrink-0">
+          🧼
+        </div>
+        <div class="min-w-0 flex-1">
+          <div class="font-semibold mb-0.5">全身去油（猫）</div>
+          <div class="text-xs text-brown-muted">猫咪专用</div>
+        </div>
+        <div class="text-orange font-bold">¥150</div>
+      </div>
+
+      <div class="price-card bg-white rounded-2xl p-5 border border-border flex items-center gap-4 scroll-reveal">
+        <div class="w-12 h-12 rounded-xl bg-orange-light/40 flex items-center justify-center text-xl flex-shrink-0">
+          🪮
+        </div>
+        <div class="min-w-0 flex-1">
+          <div class="font-semibold mb-0.5">开结</div>
+          <div class="text-xs text-brown-muted">按分钟计费</div>
+        </div>
+        <div class="text-orange font-bold">¥2/分</div>
+      </div>
+    </div>
+
+    <p class="text-center text-sm text-brown-muted mt-6">
+      💡 更多单项服务详情请咨询店内工作人员，所有服务均需提前预约
+    </p>
+  </div>
+</section>
+
+<!-- ===== 门店理念 ===== -->
+<section class="py-16 md:py-20">
+  <div class="max-w-4xl mx-auto px-4 sm:px-6 text-center scroll-reveal">
+    <div class="text-5xl mb-6">🐾</div>
+    <h2 class="text-3xl font-bold mb-4">门店理念</h2>
+    <p class="text-brown-light text-lg leading-relaxed max-w-2xl mx-auto">
+      用心呵护每一位毛孩子，采用低压力操作，<br>
+      让爱宠享受安心舒适的护理体验。
+    </p>
+    <div class="mt-8 flex justify-center gap-8 flex-wrap">
+      <div class="text-center">
+        <div class="text-3xl font-bold gradient-text">1对1</div>
+        <div class="text-sm text-brown-muted mt-1">专属服务</div>
+      </div>
+      <div class="w-px h-12 bg-border hidden sm:block"></div>
+      <div class="text-center">
+        <div class="text-3xl font-bold gradient-text">低压力</div>
+        <div class="text-sm text-brown-muted mt-1">洗护体验</div>
+      </div>
+      <div class="w-px h-12 bg-border hidden sm:block"></div>
+      <div class="text-center">
+        <div class="text-3xl font-bold gradient-text">定制化</div>
+        <div class="text-sm text-brown-muted mt-1">护理方案</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 联系我们 ===== -->
+<section id="contact" class="py-16 md:py-20 bg-gradient-to-br from-warm via-orange-light/60 to-cream">
+  <div class="max-w-4xl mx-auto px-4 sm:px-6">
+    <div class="bg-white rounded-3xl shadow-xl shadow-orange/10 p-8 md:p-12 text-center scroll-reveal">
+      <div class="text-4xl mb-4">📞</div>
+      <h2 class="text-3xl font-bold mb-3">联系店长</h2>
+      <p class="text-brown-light mb-8">新店开业限时活动，联系店长解锁专属开业福利</p>
+
+      <div class="inline-flex items-center gap-3 bg-cream rounded-2xl px-6 py-4 mb-6">
+        <div class="w-12 h-12 rounded-full bg-orange flex items-center justify-center">
+          <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/>
+          </svg>
+        </div>
+        <div class="text-left">
+          <div class="text-xs text-brown-muted">店长热线 / 微信</div>
+          <div class="text-xl font-bold text-brown">153-8235-9308</div>
+        </div>
+      </div>
+
+      <p class="text-sm text-brown-muted">微信同号 · 欢迎咨询预约</p>
+
+      <div class="mt-8 flex flex-wrap justify-center gap-4">
+        <a href="tel:15382359308" class="bg-orange text-white px-8 py-3 rounded-full font-medium shadow-lg shadow-orange/30 hover:shadow-xl hover:shadow-orange/40 hover:-translate-y-0.5 transition-all inline-flex items-center gap-2">
+          <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/>
+          </svg>
+          立即致电
+        </a>
+        <button onclick="copyWechat()" class="bg-white text-brown px-8 py-3 rounded-full font-medium border-2 border-orange-light hover:border-orange hover:text-orange transition-all inline-flex items-center gap-2" id="wechatBtn">
+          <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M16 10.5a4 4 0 0 0-8 0c0 2.5 4 6.5 4 6.5s4-4 4-6.5Z"/>
+            <circle cx="12" cy="10.5" r="2.5"/>
+            <path d="M8.5 2.5 6 2l-1 3-2.5.5.5 2.5L1 10l2.5 2-.5 2.5L5 15l1 3 2.5-.5"/>
+            <path d="M15.5 2.5 18 2l1 3 2.5.5-.5 2.5L23 10l-2.5 2 .5 2.5L19 15l-1 3-2.5-.5"/>
+          </svg>
+          复制微信号
+        </button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== FOOTER ===== -->
+<footer class="bg-brown text-white/80 py-10">
+  <div class="max-w-6xl mx-auto px-4 sm:px-6">
+    <div class="flex flex-col md:flex-row justify-between items-center gap-6">
+      <div class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-full bg-orange flex items-center justify-center">
+          <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 5c.67 0 1.35.09 2 .26 1.78-2 5.03-2.84 6.42-2.26 1.4.58-.42 7-.42 7 .57 1.07 1 2.24 1 3.44C21 17.9 16.97 21 12 21s-9-3.1-9-7.56c0-1.25.5-2.4 1-3.44 0 0-1.89-6.42-.5-7 1.39-.58 4.72.23 6.5 2.23A9.04 9.04 0 0 1 12 5Z"/>
+          </svg>
+        </div>
+        <div>
+          <div class="font-bold text-white">禾家宠物生活店</div>
+          <div class="text-xs text-white/60">低压力洗护 · 专业美容</div>
+        </div>
+      </div>
+      <div class="text-sm text-white/60 text-center md:text-right">
+        <p>用心呵护每一位毛孩子 🐾</p>
+        <p class="mt-1 text-xs">© 2024 禾家宠物生活店 版权所有</p>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<!-- 复制成功提示 -->
+<div id="toast" class="fixed top-20 left-1/2 -translate-x-1/2 bg-brown text-white px-5 py-2.5 rounded-full text-sm shadow-xl opacity-0 pointer-events-none transition-all duration-300 z-50">
+  微信号已复制到剪贴板 ✓
+</div>
+
+<script>
+  // Tab 切换
+  const tabBtns = document.querySelectorAll('.tab-btn');
+  const tabContents = document.querySelectorAll('.tab-content');
+
+  tabBtns.forEach(btn => {
+    btn.addEventListener('click', () => {
+      const tab = btn.dataset.tab;
+
+      tabBtns.forEach(b => b.classList.remove('active'));
+      tabBtns.forEach(b => b.classList.add('text-brown-light'));
+      btn.classList.add('active');
+      btn.classList.remove('text-brown-light');
+
+      tabContents.forEach(content => content.classList.remove('active'));
+      document.getElementById('tab-' + tab).classList.add('active');
+    });
+  });
+
+  // 复制微信号
+  function copyWechat() {
+    const wechat = '15382359308';
+    navigator.clipboard.writeText(wechat).then(() => {
+      const toast = document.getElementById('toast');
+      toast.style.opacity = '1';
+      toast.style.transform = 'translate(-50%, 0)';
+      setTimeout(() => {
+        toast.style.opacity = '0';
+        toast.style.transform = 'translate(-50%, -10px)';
+      }, 2000);
+    }).catch(() => {
+      // fallback
+      const textarea = document.createElement('textarea');
+      textarea.value = wechat;
+      document.body.appendChild(textarea);
+      textarea.select();
+      document.execCommand('copy');
+      document.body.removeChild(textarea);
+      const toast = document.getElementById('toast');
+      toast.style.opacity = '1';
+      toast.style.transform = 'translate(-50%, 0)';
+      setTimeout(() => {
+        toast.style.opacity = '0';
+        toast.style.transform = 'translate(-50%, -10px)';
+      }, 2000);
+    });
+  }
+
+  // 滚动渐显
+  const observerOptions = {
+    threshold: 0.1,
+    rootMargin: '0px 0px -50px 0px'
+  };
+
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+        observer.unobserve(entry.target);
+      }
+    });
+  }, observerOptions);
+
+  document.querySelectorAll('.scroll-reveal').forEach(el => {
+    observer.observe(el);
+  });
+</script>
+
+</body>
+</html>
